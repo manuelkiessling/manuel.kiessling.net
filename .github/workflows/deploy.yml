@@ -1,0 +1,99 @@
+# Builds the site with the Hugo version it was made for (bin/hugo-linux, v0.49.2) and uploads it to the webspace
+# by SFTP (repository secrets SFTP_HOST, SFTP_USER, SFTP_PASSWORD, SFTP_FOLDER).
+#
+# Started by hand. With "dry_run" (the default) nothing is written: the workflow builds, checks that SFTP_FOLDER is
+# the folder behind https://manuel.kiessling.net/ (its index.html is the one live), and lists what an upload would
+# transfer. Without it the files are uploaded: assets first, pages last, so no page ever points to a file that is
+# not there yet. Nothing on the server is deleted, and the other projects in that folder (grevenbroich-interaktiv/,
+# haushalt-grevenbroich-2027/, …) are never touched, as the build has no such folders.
+name: Deploy
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Nur bauen und prüfen, nichts hochladen
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      SITE_URL: https://manuel.kiessling.net/
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build with Hugo 0.49.2
+        run: |
+          ./bin/hugo-linux version | tee version.txt
+          grep -q 'v0.49.2 linux/amd64' version.txt
+          ./bin/hugo-linux -d public
+          test -f public/index.html && test -f public/sitemap.xml && test -f public/index.xml
+          echo "Files: $(find public -type f | wc -l)"
+
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+
+      - name: Check the target folder
+        env:
+          SFTP_HOST: ${{ secrets.SFTP_HOST }}
+          SFTP_USER: ${{ secrets.SFTP_USER }}
+          LFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
+          SFTP_FOLDER: ${{ secrets.SFTP_FOLDER }}
+        run: |
+          # the index.html in SFTP_FOLDER must be the one served at SITE_URL: then the folder is the right one
+          lftp -c "
+            set sftp:auto-confirm yes
+            set net:max-retries 3
+            open --env-password -u \"$SFTP_USER\" \"sftp://$SFTP_HOST\"
+            get \"$SFTP_FOLDER/index.html\" -o remote-index.html
+          "
+          curl -fsS -o live-index.html "$SITE_URL"
+          cmp remote-index.html live-index.html
+          echo "SFTP_FOLDER is the folder behind $SITE_URL"
+          if cmp -s public/index.html live-index.html; then echo "The built home page is the one live"; else echo "The built home page differs from the live one"; fi
+
+      - name: What an upload would transfer (files whose size differs)
+        env:
+          SFTP_HOST: ${{ secrets.SFTP_HOST }}
+          SFTP_USER: ${{ secrets.SFTP_USER }}
+          LFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
+          SFTP_FOLDER: ${{ secrets.SFTP_FOLDER }}
+        run: |
+          lftp -c "
+            set sftp:auto-confirm yes
+            set net:max-retries 3
+            open --env-password -u \"$SFTP_USER\" \"sftp://$SFTP_HOST\"
+            mirror --reverse --dry-run --ignore-time --no-perms public \"$SFTP_FOLDER\"
+          " | tee plan.txt
+          echo "Would transfer: $(grep -c '^put' plan.txt || true) files"
+
+      - name: Upload
+        if: ${{ !inputs.dry_run }}
+        env:
+          SFTP_HOST: ${{ secrets.SFTP_HOST }}
+          SFTP_USER: ${{ secrets.SFTP_USER }}
+          LFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
+          SFTP_FOLDER: ${{ secrets.SFTP_FOLDER }}
+        run: |
+          lftp -c "
+            set sftp:auto-confirm yes
+            set net:max-retries 3
+            open --env-password -u \"$SFTP_USER\" \"sftp://$SFTP_HOST\"
+            mirror --reverse --no-perms --verbose --exclude-glob *.html --exclude-glob *.xml public \"$SFTP_FOLDER\"
+            mirror --reverse --no-perms --verbose public \"$SFTP_FOLDER\"
+          "
+
+      - name: Check the live site
+        if: ${{ !inputs.dry_run }}
+        run: |
+          curl -fsS -o live.html "$SITE_URL" && cmp live.html public/index.html
+          curl -fsS -o live-sitemap.xml "${SITE_URL}sitemap.xml" && cmp live-sitemap.xml public/sitemap.xml
+          echo "Live: $SITE_URL"
