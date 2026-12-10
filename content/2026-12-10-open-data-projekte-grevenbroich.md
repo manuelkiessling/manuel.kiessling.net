@@ -4,6 +4,7 @@ lastmod: 2026-12-10T00:00:01+01:00
 title: "Offene Daten aus Grevenbroich, anschaulich gemacht: zwei Projekte und was ich dabei gelernt habe"
 description: "Der Haushaltsentwurf 2027 der Stadt Grevenbroich als nachprüfbare Website, dazu Geschichten aus dem Open-Data-Portal des Rhein-Kreises Neuss und ein kleiner Flug über ein 3D-Modell der Stadt. Ein Bericht über Prüfketten für Zahlen, eine Website, die nichts schreibt, und die Arbeit mit einem KI-Agenten."
 authors: ["manuelkiessling"]
+images: ["/images/open-data-grevenbroich-von-oben.jpg"]
 slug: 2026/12/10/open-data-projekte-grevenbroich
 lang: de
 ---
