@@ -7,9 +7,9 @@ authors: ["manuelkiessling"]
 slug: 2011/11/01/deploying-symfony2-applications-to-amazon-aws-with-scalarium
 ---
 
-<h2 style="color: red">Important Note</h2>
+<h2 class="warning">Important Note</h2>
 <p>
-The methodology explained here is <span style="color: red">outdated</span>, please read <a href="/2012/01/05/deploying-symfony2-apps-via-scalarium-improved-methodology/">Deploying Symfony2 Apps via Scalarium: Improved Methodology</a> for an updated version.
+The methodology explained here is <span class="warning">outdated</span>, please read <a href="/2012/01/05/deploying-symfony2-apps-via-scalarium-improved-methodology/">Deploying Symfony2 Apps via Scalarium: Improved Methodology</a> for an updated version.
 </p>
 
 <h2>About</h2>

@@ -12,8 +12,8 @@ Der <a href="http://web.archive.org/web/20080407200839/http://www.my-hammer.de/s
 
 Die Verwendung von <em>INSERT INTO … SELECT</em> ist hier naheliegend, zum Beispiel so:
 
-<p class="wp_syntax"></p><p class="code"></p><pre class="sql"><span style="color: #993333; font-weight: bold">INSERT</span> <span style="color: #993333; font-weight: bold">INTO</span> Suchtabelle
-&nbsp;<span style="color: #993333; font-weight: bold">SELECT</span> a, b, c <span style="color: #993333; font-weight: bold">FROM</span> Auktionstabelle <span style="color: #993333; font-weight: bold">WHERE</span> x = y</pre><p></p><p></p>
+<p class="wp_syntax"></p><p class="code"></p><pre class="sql"><strong class="keyword">INSERT</strong> <strong class="keyword">INTO</strong> Suchtabelle
+&nbsp;<strong class="keyword">SELECT</strong> a, b, c <strong class="keyword">FROM</strong> Auktionstabelle <strong class="keyword">WHERE</strong> x = y</pre><p></p><p></p>
 
 
 Es ergab sich folgendes Problem: Der Query wird wie jeder andere auch auf die Datenbankslaves repliziert. Dort wurde er auch korrekt ausgeführt. Jedoch nicht immer auf dem Master: hier kam es regelmäßig zu Deadlocks auf der Auktionstabelle, da dies eine InnoDB Tabelle ist (bei MyISAM Tabellen können Deadlocks nicht auftreten).

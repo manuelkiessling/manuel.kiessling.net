@@ -193,30 +193,30 @@ Domain
 </tr>
 
 <tr>
-<td style="color: #00f;">
+<td class="agnostic">
 application-agnostic
 </td>
-<td style="color: #090;">
+<td class="specific">
 application-specific
 </td>
-<td style="color: #090;">
+<td class="specific">
 application-specific
 </td>
-<td style="color: #00f;">
+<td class="agnostic">
 application-agnostic
 </td>
 </tr>
 <tr>
-<td style="color: #00f;">
+<td class="agnostic">
 business-agnostic
 </td>
-<td style="color: #00f;">
+<td class="agnostic">
 business-agnostic
 </td>
-<td style="color: #090;">
+<td class="specific">
 business-specific
 </td>
-<td style="color: #090;">
+<td class="specific">
 business-specific
 </td>
 </tr>
