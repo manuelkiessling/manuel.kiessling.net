@@ -1,0 +1,19 @@
+:root {
+    color-scheme: dark;
+    --page: #15181b;
+    --text: #e6e9eb;
+    --secondary: #cbd1d5;
+    --muted: #aeb8bf;
+    --rule: #79858d;
+    --link: #83ddd1;
+    --accent: #b6fff1;
+    --header: linear-gradient(to right, #763611, #8b104f, #075657);
+    --recent: #192f31;
+    --note: #22282d;
+    --panel: #20262b;
+    --inline-code: #30383f;
+    --code-block: #0c1014;
+    --warning: #ff91a0;
+    --agnostic: #95bbff;
+    --specific: #77dfb0;
+}
