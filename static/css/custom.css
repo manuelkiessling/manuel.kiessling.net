@@ -109,7 +109,8 @@
 
 /* Light is also the print palette. The media condition in head.html selects dark.css. */
 :root {
-    color-scheme: light;
+    /* Prevent automatic browser darkening from overriding the light palette. */
+    color-scheme: only light;
     --page: #eee;
     --text: #222;
     --secondary: #444;
