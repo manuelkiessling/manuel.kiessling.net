@@ -3,7 +3,9 @@
     <meta name="color-scheme" content="light dark">
 
     <link rel="preload" href="/assets/css/main.f0e8df71.css" as="style">
-    <link rel="preload" href="/css/custom.css" as="style">
+    {{ range .Site.Params.assets.customCSS }}
+    <link rel="preload" href="{{ partial "head/custom-css-url" . }}" as="style">
+    {{ end }}
 
     <link rel="preload" href="/fonts/roboto-v30-latin-300.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/roboto-v30-latin-500.woff2" as="font" type="font/woff2" crossorigin>
@@ -19,4 +21,8 @@
     {{ end }}
     {{ partial "head/hreflang" . }}
     {{ partial "head/includes" . }}
+    <style id="dark-palette" media="screen and (prefers-color-scheme: dark)">
+        {{ readFile "assets/dark.css" | safeCSS }}
+    </style>
+    <script>{{ readFile "assets/theme.js" | safeJS }}</script>
 </head>

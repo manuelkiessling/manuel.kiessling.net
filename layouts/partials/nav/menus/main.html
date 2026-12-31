@@ -1,16 +1,18 @@
 <nav id='main-menu' class='main-menu-container' aria-label='{{ i18n "mainMenu" }}'>
+    {{/* Keep internal and external links together when the menu wraps. */}}
+    {{ range $internal := slice true false }}
     <ul class='main-menu'>
-        {{ range .Site.Menus.main }}
-        {{- $isCurrent := ( or ( $.IsMenuCurrent "main" . ) ( $.HasMenuCurrent "main" . ) ) -}}
-        <li>
-            <a {{ if $isCurrent -}} class='current' aria-current='page' {{ end -}} href='{{ .URL }}'>
-                {{- .Name -}}
-            </a>
-        </li>
-        {{ end }}
+        {{- range $.Site.Menus.main }}
+            {{- if eq (hasPrefix .URL "/") $internal }}
+            {{- $isCurrent := or ($.IsMenuCurrent "main" .) ($.HasMenuCurrent "main" .) }}
+            <li>
+                <a {{ if $isCurrent -}} class='current' aria-current='page' {{ end -}} href='{{ .URL }}'>
+                    {{- .Name -}}
+                </a>
+            </li>
+            {{- end }}
+        {{- end }}
     </ul>
+    {{ end }}
+    {{ partial "header/theme-picker" . }}
 </nav>
-{{ if eq .Kind "home" }}
-{{ else }}
-<p class='site-title-minified'>{{ .Site.Title }}</p>
-{{ end }}

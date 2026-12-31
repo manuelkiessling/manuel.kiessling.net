@@ -1,0 +1,2 @@
+{{- $hash := sha256 (readFile (print "static/" .)) -}}
+{{- printf "%s?v=%.12s" (relURL .) $hash -}}

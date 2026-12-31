@@ -11,13 +11,14 @@
     <header id='header' class='header-container'>
         <div class='header site-header'>
             {{ partial "nav/menus/main" . }}
+            {{ $title := replace .Site.Title "Manuel Kießling" "Manuel\u00a0Kießling" }}
+            {{ if eq .Kind "home" }}
             <div class='header-info'>
-                {{ if eq .Kind "home" }}
-                <h1 class='site-title title'>{{ .Site.Title }}</h1>
-                {{ else }}
-                <p class='site-title title'>{{ .Site.Title }}</p>
-                {{ end }}
+                <h1 class='site-title title'>{{ $title }}</h1>
                 <p class='site-description subtitle'>{{ .Site.Params.info.description }}</p>
             </div>
+            {{ else }}
+            <p class='site-title-minified'>{{ $title }}</p>
+            {{ end }}
         </div>
     </header>

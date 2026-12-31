@@ -2,7 +2,7 @@
 <link rel='stylesheet' href='{{ print "/assets/css/" .Site.Data.assets.main.css | relURL  }}'>
 
 {{- range .Site.Params.assets.customCSS -}}
-  <link rel='stylesheet' href='{{ . | relURL }}'>
+  <link rel='stylesheet' href='{{ partial "head/custom-css-url" . }}'>
 {{- end -}}
 
 {{- partial "head/analytics" . -}}
