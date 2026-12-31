@@ -107,15 +107,58 @@
 }
 
 
+/* Light is also the print palette. Let the browser track changes without JS. */
+:root {
+    color-scheme: light;
+    --page: #eee;
+    --text: #222;
+    --secondary: #444;
+    --muted: #565656;
+    --rule: #828282;
+    --link: #212121;
+    --accent: #00645e;
+    --header: linear-gradient(to right, #b34d00, #cb0065, #007873);
+    --recent: #ddefeb;
+    --note: #e6e6e6;
+    --panel: #fafafa;
+    --inline-code: #dbdbdb;
+    --code-block: #212121;
+    --warning: #ae2135;
+    --agnostic: #204eaf;
+    --specific: #08663d;
+}
+
+@media screen and (prefers-color-scheme: dark) {
+    :root {
+        color-scheme: dark;
+        --page: #15181b;
+        --text: #e6e9eb;
+        --secondary: #cbd1d5;
+        --muted: #aeb8bf;
+        --rule: #79858d;
+        --link: #83ddd1;
+        --accent: #b6fff1;
+        --header: linear-gradient(to right, #763611, #8b104f, #075657);
+        --recent: #192f31;
+        --note: #22282d;
+        --panel: #20262b;
+        --inline-code: #30383f;
+        --code-block: #0c1014;
+        --warning: #ff91a0;
+        --agnostic: #95bbff;
+        --specific: #77dfb0;
+    }
+}
+
 html {
-    background-color: #eee;
+    background-color: var(--page);
 }
 
 body, .title, h1, h2, h3, h4, h5, h6 {
     font-family: "Roboto Serif", serif;
     line-height: 1.4em;
     font-weight: 300;
-    color: #222;
+    color: var(--text);
 }
 
 .title, h1, h2, h3, h4, h5, h6 {
@@ -154,7 +197,7 @@ main, div.entry-content > p, div.entry-content > ul, div.entry-content > ol {
     line-height: 1.75em;
     font-size: 1.0em;
     font-weight: 300;
-    color: #222;
+    color: var(--text);
 }
 
 ul {
@@ -170,15 +213,13 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 #recent-posts {
-    background-color: rgba(64, 224, 208, .1);
+    background-color: var(--recent);
     padding: 2em;
     border-radius: 1em;
 }
 
 #header {
-    background: #40E0D0;  /* fallback for old browsers */
-    background: -webkit-linear-gradient(to right, #FF8C00, #FF0080, #40E0D0);  /* Chrome 10-25, Safari 5.1-6 */
-    background: linear-gradient(to right, #FF8C00, #FF0080, #40E0D0); /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
+    background: var(--header);
 }
 
 #header nav, #header .header-info, #header .title, #header a {
@@ -192,15 +233,10 @@ h1, h2, h3, h4, h5, h6 {
 
 #header h1.site-title {
     font-weight: 500;
-    /*text-shadow: 0px 0px 2px rgba(0, 0, 0, 0.4);*/
-}
-
-p.site-description {
-    text-shadow: 0px 0px 1px rgba(0, 0, 0, 0.9);
 }
 
 .home-section > p {
-    color: #777;
+    color: var(--muted);
     font-weight: 300;
 }
 
@@ -217,13 +253,13 @@ b, strong {
 }
 
 .list-item-description {
-    color: #777;
+    color: var(--muted);
     font-size: .875em;
     margin-top: .875em;
 }
 
 .list-item .meta span > time {
-    color: #777;
+    color: var(--muted);
 }
 
 /* Short item (tweet-like) styling */
@@ -243,16 +279,16 @@ b, strong {
 
 .short-item-meta {
     margin: 0.5em 0 0 0;
-    color: #777;
+    color: var(--muted);
     font-size: .8em;
 }
 
 .short-item-title {
-    color: #777;
+    color: var(--muted);
 }
 
 .short-item-date {
-    color: #777;
+    color: var(--muted);
 }
 
 /* Differentiation visuals */
@@ -262,7 +298,7 @@ b, strong {
 }
 
 .short-item-content {
-    background-color: rgba(0, 0, 0, 0.03);
+    background-color: var(--note);
     border-radius: 8px;
     padding: 0.875em 1em;
     width: 100%;
@@ -280,14 +316,33 @@ b, strong {
     margin-top: 0;
     padding-top: 0;
     font-weight: 500;
-    color: #777;
+    color: var(--muted);
     font-size: 1em;
 }
 
 .short-item-text {
     font-size: 1em;
     line-height: 1.5em;
-    color: #777;
+    color: var(--muted);
+}
+
+@media (max-width: 30em) {
+    #recent-posts {
+        padding: 1.25em;
+    }
+
+    .list-item article, .list-item.short-item article {
+        display: block;
+        overflow-wrap: anywhere;
+    }
+
+    .list-item h3.list-item-title {
+        margin-top: .25em;
+    }
+
+    .list-item.short-item .meta {
+        text-align: start;
+    }
 }
 
 #main {
@@ -297,7 +352,7 @@ b, strong {
 
 .entry .meta span, .entry .meta span a {
     font-style: normal;
-    color: #444;
+    color: var(--secondary);
     font-weight: 300;
 }
 
@@ -307,11 +362,7 @@ footer.entry-footer-container {
 
 #footer {
     margin-top: 2em;
-    background-color: #eee;
-}
-
-#footer, footer a {
-    color: #777;
+    color: var(--muted);
 }
 
 .header::after {
@@ -324,11 +375,10 @@ footer.entry-footer-container {
     border: none;
 }
 
-code.inline, p code, li code {
+.entry-content code:not(pre code) {
     font-family: "Roboto Mono", monospace;
     font-weight: 400;
-    background-color: rgba(0, 0, 0, 0.075);
-    color: #000;
+    background-color: var(--inline-code);
     margin-left: 0.2em;
     margin-right: 0.2em;
     padding-left: 0.4em;
@@ -337,20 +387,38 @@ code.inline, p code, li code {
     padding-bottom: 0.2em;
     border-radius: 0.2em;
     font-size: 0.9em;
-    white-space: pre;
+    overflow-wrap: anywhere;
+}
+
+/* Keep long paths attached to the example when the caption wraps. */
+p:has(> .filename.beforecode) {
+    margin-bottom: 0;
+}
+
+p:has(> .filename.beforecode) + pre {
+    border-top-left-radius: 0;
 }
 
 span.filename.beforecode {
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    line-height: 1.5;
     font-family: "Roboto Mono", monospace;
     font-weight: 300;
-    color: #777;
+    color: #b9c3cb;
     font-size: 0.675em;
-    position: relative;
-    bottom: -2.2em;
-    background: #212121;
+    background: var(--code-block);
     border-top-left-radius: 1em;
     border-top-right-radius: 1em;
-    padding: 12px 20px 24px 18px;
+    padding: 1em 1.5em .5em;
+}
+
+pre, .highlight pre {
+    color: #edf1f3;
+    background: var(--code-block);
+    tab-size: 4;
 }
 
 pre {
@@ -361,23 +429,54 @@ pre {
     line-height: 1.8em;
 }
 
-.entry-content a {
+@media screen {
+    /* Code blocks have a dark background in both screen palettes. */
+    pre {
+        --link: #83ddd1;
+        --accent: #b6fff1;
+    }
+
+    /* Hugo Chroma and hand-marked SQL snippets. */
+    .chroma :is(.c, .ch, .cm, .cp, .cpf, .c1, .cs) { color: #abb6bd; }
+    .chroma :is(.k, .kc, .kd, .kp, .kr, .kt, .no), .sql .keyword { color: #77ddec; }
+    .chroma :is(.kn, .nt, .o, .ow) { color: #ff78a6; }
+    .chroma :is(.na, .nc, .nd, .ne, .nf, .nx) { color: #b6e783; }
+    .chroma :is(.s, .sa, .sb, .sc, .dl, .sd, .s2, .sh, .si, .sx, .sr, .s1, .ss) { color: #f5dc8c; }
+    .chroma :is(.l, .m, .mb, .mf, .mh, .mi, .il, .mo, .se) { color: #c6a4ff; }
+}
+
+a {
+    color: var(--text);
+    transition: none;
+}
+
+.entry-content a, .short-item-text a, #footer a {
+    color: var(--link);
     border-bottom: none;
+    text-decoration: underline dotted;
+    text-underline-offset: .15em;
+}
+
+a:hover, a:active, a:focus, #footer a:hover {
+    color: var(--accent);
     text-decoration: underline;
-    text-decoration-style: dotted;
-    text-decoration-color: #777;
-    text-decoration-thickness: 0.05em;
 }
 
-.entry-content a:hover {
-    color: #000;
-    text-decoration-color: #000;
-    text-decoration-style: solid;
-    text-decoration-thickness: 0.06em;
+/* Legacy posts include live text fields and fixed-width media embeds. */
+.entry-content input[type="text"] {
+    color: var(--text);
+    background-color: var(--panel);
+    border-color: var(--rule);
 }
 
-h3 a {
-    text-decoration: none !important;
+.entry-content iframe, .entry-content > div {
+    max-width: 100%;
+}
+
+a:focus-visible, .entry-content input[type="text"]:focus-visible,
+.table-scroll:focus-visible, .sidenote-checkbox:focus-visible ~ .sidenote-trigger {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
 }
 
 .floatright {
@@ -388,14 +487,42 @@ h3 a {
     margin-left: 2em;
 }
 
+.table-scroll {
+    overflow-x: auto;
+    margin-bottom: 1.5em;
+}
+
+.table-scroll table {
+    table-layout: auto;
+    margin-bottom: 0;
+    overflow-wrap: normal;
+}
+
+table, th, td, abbr, acronym, .entry-nav::before, .prev-entry ~ .next-entry::before {
+    border-color: var(--rule);
+}
+
+hr {
+    background-color: var(--rule);
+}
+
+/* Transparent diagrams were drawn with black labels. */
+.entry-content img[src$=".svg"] {
+    background-color: #fff;
+}
+
+.warning { color: var(--warning); }
+td.agnostic { color: var(--agnostic); }
+td.specific { color: var(--specific); }
+
 blockquote {
     font-size: 0.75em;
     line-height: 2em;
     font-style: normal;
     margin: 0 0 1.5em;
     padding-left: 1em;
-    border-left: .1em solid #999;
-    color: #666;
+    border-left: .1em solid var(--rule);
+    color: var(--secondary);
 }
 
 /* =====================================
@@ -421,8 +548,8 @@ blockquote {
   display: inline-flex;
   align-items: center;
   margin-bottom: 0.5em;
-  max-width: 70%;
-  border: 1px dotted #bbb;
+  max-width: 100%;
+  border: 1px dotted var(--muted);
   cursor: pointer;
   font-family: "Roboto", sans-serif;
   font-weight: 400;
@@ -440,7 +567,7 @@ blockquote {
   height: 1.6em;
   text-align: center;
   line-height: 1.5em;
-  color: #bbb;
+  color: var(--muted);
   font-size: 0.9em;
 }
 
@@ -450,15 +577,13 @@ blockquote {
   padding-right: 0.5em;
   padding-left: 0.3em;
   font-size: 0.8em;
-  color: #bbb;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  color: var(--muted);
+  overflow-wrap: anywhere;
   letter-spacing: normal;
 }
 
 .sidenote-trigger-title:hover {
-  color: #444;
+  color: var(--secondary);
 }
 
 /* Content box that appears when trigger is clicked */
@@ -466,10 +591,10 @@ blockquote {
   display: none;
   margin-bottom: 1em;
   padding: 0.75em;
-  border: 1px dotted #999;
+  border: 1px dotted var(--rule);
   font-size: 0.8em;
-  color: #666;
-  background-color: #fafafa;
+  color: var(--secondary);
+  background-color: var(--panel);
   width: 100%;
   max-width: 740px;
   box-sizing: border-box;
@@ -485,7 +610,7 @@ blockquote {
 
 /* Style changes for the trigger when the sidenote is open */
 .sidenote-checkbox:checked ~ .sidenote-trigger {
-  color: #555; display: none;
+  display: none;
 }
 
 /* Remove bottom margin from last paragraph in sidenote content */
@@ -493,7 +618,13 @@ blockquote {
   margin-bottom: 0;
 }
 
-/* Responsive styles */
-@media (min-width: 768px) {
-  /* No special responsive styling needed with the natural flow approach */
+@media print {
+    #header, pre, .highlight pre, span.filename.beforecode {
+        background: none;
+    }
+
+    #header nav, #header .header-info, #header .title, #header a,
+    .site-title-minified, pre, .highlight pre, span.filename.beforecode {
+        color: #000;
+    }
 }
