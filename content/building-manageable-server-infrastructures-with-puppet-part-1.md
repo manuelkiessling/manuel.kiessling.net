@@ -276,9 +276,8 @@ With this, the client is capable of connecting to the Puppet master process on <
 </p>
 
 <p>
-<span class="filename beforecode">On the puppetclient VM</span>
-<code>~# <strong>sudo puppet agent --verbose --no-daemonize --onetime</strong></code>
-</p>
+<span class="filename beforecode">On the puppetclient VM</span></p>
+<pre><code>~# <strong>sudo puppet agent --verbose --no-daemonize --onetime</strong></code></pre>
 
 <p>
 This starts a connection to the Puppet master process that is listening on port 8140 on <em>puppetserver</em>. The output will be <em>verbose</em>, and the agent will not continue running in the background as a <em>daemon</em>. Also, it will run only <em>onetime</em>, that is, after the connection is closed, the agent process will exit.
@@ -301,18 +300,16 @@ This sounds a little bit like an error, but it isn’t – the client has made i
 </p>
 
 <p>
-<span class="filename beforecode">On the puppetserver VM</span>
-<code>~# <strong>sudo puppet cert --list</strong></code>
-</p>
+<span class="filename beforecode">On the puppetserver VM</span></p>
+<pre><code>~# <strong>sudo puppet cert --list</strong></code></pre>
 
 <p>
 This will print the the following list:
 </p>
 
 <p>
-<span class="filename beforecode">On the puppetserver VM</span>
-<code>  "puppetclient" (20:74:A7:BD:69:5D:50:8D:6A:79:67:6E:DC:5E:41:E0)</code>
-</p>
+<span class="filename beforecode">On the puppetserver VM</span></p>
+<pre><code>  "puppetclient" (20:74:A7:BD:69:5D:50:8D:6A:79:67:6E:DC:5E:41:E0)</code></pre>
 
 <p>
 We can now sign the request, which will allow the client to actually retrieve information from the server upon subsequent connections:

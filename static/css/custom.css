@@ -390,17 +390,29 @@ footer.entry-footer-container {
     overflow-wrap: anywhere;
 }
 
+/* Keep long paths attached to the example when the caption wraps. */
+p:has(> .filename.beforecode) {
+    margin-bottom: 0;
+}
+
+p:has(> .filename.beforecode) + pre {
+    border-top-left-radius: 0;
+}
+
 span.filename.beforecode {
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    line-height: 1.5;
     font-family: "Roboto Mono", monospace;
     font-weight: 300;
     color: #b9c3cb;
     font-size: 0.675em;
-    position: relative;
-    bottom: -2.2em;
     background: var(--code-block);
     border-top-left-radius: 1em;
     border-top-right-radius: 1em;
-    padding: 12px 20px 24px 18px;
+    padding: 1em 1.5em .5em;
 }
 
 pre, .highlight pre {
@@ -450,7 +462,19 @@ a:hover, a:active, a:focus, #footer a:hover {
     text-decoration: underline;
 }
 
-a:focus-visible, .sidenote-checkbox:focus-visible ~ .sidenote-trigger {
+/* Legacy posts include live text fields and fixed-width media embeds. */
+.entry-content input[type="text"] {
+    color: var(--text);
+    background-color: var(--panel);
+    border-color: var(--rule);
+}
+
+.entry-content iframe, .entry-content > div {
+    max-width: 100%;
+}
+
+a:focus-visible, .entry-content input[type="text"]:focus-visible,
+.table-scroll:focus-visible, .sidenote-checkbox:focus-visible ~ .sidenote-trigger {
     outline: 2px solid currentColor;
     outline-offset: 3px;
 }
@@ -461,6 +485,17 @@ a:focus-visible, .sidenote-checkbox:focus-visible ~ .sidenote-trigger {
 
 .ml-5 {
     margin-left: 2em;
+}
+
+.table-scroll {
+    overflow-x: auto;
+    margin-bottom: 1.5em;
+}
+
+.table-scroll table {
+    table-layout: auto;
+    margin-bottom: 0;
+    overflow-wrap: normal;
 }
 
 table, th, td, abbr, acronym, .entry-nav::before, .prev-entry ~ .next-entry::before {
@@ -513,7 +548,7 @@ blockquote {
   display: inline-flex;
   align-items: center;
   margin-bottom: 0.5em;
-  max-width: 70%;
+  max-width: 100%;
   border: 1px dotted var(--muted);
   cursor: pointer;
   font-family: "Roboto", sans-serif;
@@ -543,9 +578,7 @@ blockquote {
   padding-left: 0.3em;
   font-size: 0.8em;
   color: var(--muted);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
   letter-spacing: normal;
 }
 

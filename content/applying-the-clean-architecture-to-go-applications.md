@@ -168,7 +168,7 @@ One last thought before we dive into the code. If we look at how we separated ou
 </p>
 
 <p>
-</p><table>
+</p><div class="table-scroll" tabindex="0" role="region" aria-label="Comparison of architecture layers"><table>
 <tbody><tr>
 <td>
 <strong>
@@ -220,7 +220,7 @@ business-specific
 business-specific
 </td>
 </tr>
-</tbody></table>
+</tbody></table></div>
 <p></p>
 
 <p>
