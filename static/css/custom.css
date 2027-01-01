@@ -198,8 +198,20 @@ h1, h2, h3, h4, h5, h6 {
     border-radius: 1em;
 }
 
+/* Let the gradient reach the screen edges while keeping content inside the safe area. */
+#header, #main, #footer {
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+}
+
+.site > .screen-reader:focus {
+    top: calc(env(safe-area-inset-top) + .5em);
+    left: calc(env(safe-area-inset-left) + .5em);
+}
+
 #header {
     background: var(--header);
+    padding-top: env(safe-area-inset-top);
 }
 
 #header nav, #header .header-info, #header .title, #header a {
@@ -427,6 +439,7 @@ footer.entry-footer-container {
 
 #footer {
     margin-top: 2em;
+    padding-bottom: env(safe-area-inset-bottom);
     color: var(--muted);
 }
 
